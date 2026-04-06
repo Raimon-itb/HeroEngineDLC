@@ -1,3 +1,5 @@
+﻿using HeroEngine.Abilities;
+using HeroEngine.Core;
 ﻿using HeroEngine.Core;
 using System;
 using System.Collections.Generic;
@@ -27,6 +29,19 @@ namespace HeroEngine
             int damage = warrior.Attack();
 
             warrior.ReceiveDamage(20);
+
+
+            var warrior2 = new Warrior("Minsc", 3);
+
+            warrior.AddAbility(new ThunderSmash());
+            warrior.AddAbility(new IronFortress());
+            warrior.AddAbility(new SecondWind());
+            warrior.AddAbility(new WarTaunt());
+
+            warrior.ShowAbilities();
+
+            warrior.UseAbility("Thunder Smash");
         }
     }
 }
+
