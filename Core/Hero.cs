@@ -7,9 +7,9 @@ using System.Linq;
 
 namespace HeroEngine
 {
-    /// <summary>
+
     /// Base abstract class for all heroes
-    /// </summary>
+
     public abstract class Hero : ICombatant
     {
         public string Name { get; }
@@ -18,6 +18,7 @@ namespace HeroEngine
         public int CurrentHP { get; protected set; }
 
         // 🔥 Chapter 2: abilities
+        
         private List<IAbility> abilities = new List<IAbility>();
         public IReadOnlyList<IAbility> Abilities => abilities;
 
@@ -35,32 +36,32 @@ namespace HeroEngine
             CurrentHP = MaxHP;
         }
 
-        /// <summary>
+
         /// Initialize stats depending on hero type
-        /// </summary>
+
         protected abstract void InitializeStats();
 
-        /// <summary>
-        /// Basic attack (used if no abilities)
-        /// </summary>
+
+        /// Basic attack
+
         public abstract int Attack();
 
-        /// <summary>
-        /// Receive damage (polymorphic)
-        /// </summary>
+
+        /// Receive damage 
+
         public abstract void ReceiveDamage(int damage);
 
-        /// <summary>
+
         /// Chapter 3: initiative system
-        /// </summary>
+
         public virtual int GetInitiative()
         {
             return Level * 10;
         }
 
-        /// <summary>
-        /// Chapter 2: add ability (no duplicates)
-        /// </summary>
+
+        /// Chapter 2: add ability 
+
         public void AddAbility(IAbility ability)
         {
             if (abilities.Any(a => a.Name == ability.Name))
@@ -69,9 +70,9 @@ namespace HeroEngine
             abilities.Add(ability);
         }
 
-        /// <summary>
+
         /// Show abilities ordered by rarity
-        /// </summary>
+
         public void ShowAbilities()
         {
             Console.WriteLine("===========================================");
@@ -86,9 +87,9 @@ namespace HeroEngine
             Console.WriteLine("===========================================");
         }
 
-        /// <summary>
+
         /// Use specific ability by name
-        /// </summary>
+
         public void UseAbility(string abilityName)
         {
             var ability = abilities.FirstOrDefault(a => a.Name == abilityName);
@@ -99,9 +100,9 @@ namespace HeroEngine
             ability.Execute(this);
         }
 
-        /// <summary>
-        /// Chapter 3: choose ability automatically (AI)
-        /// </summary>
+
+        /// Chapter 3: choose ability automatically 
+        
         public virtual IAbility ChooseAbility()
         {
             if (!abilities.Any())
@@ -111,9 +112,9 @@ namespace HeroEngine
             return abilities.OrderByDescending(a => a.Rarity).First();
         }
 
-        /// <summary>
-        /// Presentation (Chapter 1)
-        /// </summary>
+
+        /// Presentation Chapter 1
+
         public virtual void Present()
         {
             Console.WriteLine($"[{GetType().Name}] {Name} | Level: {Level} | HP: {CurrentHP}/{MaxHP}");
