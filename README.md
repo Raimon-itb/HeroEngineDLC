@@ -173,22 +173,20 @@ dotnet run
 
 ## 🧪 Test Cases
 
-| ID  | Test Name           | Description                          | Input                          | Expected Output                              |
-|-----|--------------------|--------------------------------------|--------------------------------|----------------------------------------------|
-| T01 | Hero Creation      | Create hero with valid level         | Warrior("Aldric", 3)           | HP and stats scaled correctly                |
-| T02 | Invalid Level      | Create hero with level < 1           | Hero("Test", 0)                | Exception thrown                             |
-| T03 | Add Ability        | Add new ability to hero              | Add ThunderSmash               | Ability added successfully                   |
-| T04 | Duplicate Ability  | Add same ability twice               | Add ThunderSmash twice         | Exception thrown                             |
-| T05 | Show Abilities     | List abilities ordered by rarity     | Multiple abilities             | Sorted by rarity (DESC)                      |
-| T06 | Use Ability        | Execute ability                      | "Thunder Smash"                | Activation message displayed                 |
-| T07 | No Abilities       | Hero without abilities               | New hero, no abilities         | Uses basic Attack()                          |
-| T08 | Combat Start       | Start battle                         | Heroes vs Enemies              | Combat runs without errors                   |
-| T09 | Initiative Order   | Check turn order                     | Multiple combatants            | Ordered by initiative (DESC)                 |
-| T10 | Damage Application | Apply damage                         | Attack()                       | Target HP decreases correctly                |
-| T11 | Death Handling     | Kill combatant                       | HP <= 0                        | Combatant removed from combat                |
-| T12 | Combat End         | End battle condition                 | All enemies defeated           | Combat ends correctly                        |
-| T13 | Combat Log         | Log generation                       | Run combat                     | battle_log.txt created with actions          |
-| T14 | Ability Priority   | Choose best ability automatically    | Multiple abilities             | Highest rarity ability selected              |
+| ID  | Scenario                  | User Input                              | Expected Result                                      |
+|-----|--------------------------|------------------------------------------|------------------------------------------------------|
+| T01 | Create valid hero        | Name: Aldric, Class: 1, Level: 3         | Hero created successfully and stats displayed        |
+| T02 | Invalid class input      | Class: 5                                 | Error message shown, user asked again                |
+| T03 | Invalid level (text)     | Level: abc                               | Error message shown, user asked again                |
+| T04 | Invalid level (<1)       | Level: 0                                 | Error message shown, user asked again                |
+| T05 | Add valid abilities      | Input: 1,2,3                             | Abilities added and displayed sorted by rarity       |
+| T06 | Duplicate ability        | Input: 1,1                               | Exception shown, user asked to retry                 |
+| T07 | Invalid ability option   | Input: 9                                 | Error message shown, retry ability selection         |
+| T08 | No abilities edge case   | Skip or fail adding abilities            | System handles safely (fallback attack)              |
+| T09 | Start combat             | Press ENTER                              | Combat starts and runs without crash                 |
+| T10 | Combat execution         | Normal playthrough                       | Damage applied and enemies defeated progressively    |
+| T11 | Combat log generation    | Finish battle                            | battle_log.txt file created                          |
+| T12 | End game message         | After combat                             | Final message displayed correctly                    |
 
 ### ✔ Hero Creation
 
