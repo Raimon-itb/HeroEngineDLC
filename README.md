@@ -215,41 +215,6 @@ dotnet run
 
 ---
 
-## 📁 Project Structure
-
-```
-HeroEngine/
-│
-├── Heroes/
-│   ├── Hero.cs
-│   ├── Warrior.cs
-│   ├── Mage.cs
-│   └── Rogue.cs
-│
-├── Abilities/
-│   ├── IAbility.cs
-│   ├── AbilityBase.cs
-│   ├── AbilityType.cs
-│   ├── Rarity.cs
-│   └── Abilities...
-│
-├── Combat/
-│   ├── ICombatant.cs
-│   ├── CombatEngine.cs
-│   └── CombatHelper.cs
-│
-├── Enemies/
-│   ├── Enemy.cs
-│   ├── Minion.cs
-│   ├── Elite.cs
-│   └── Boss.cs
-│
-├── Program.cs
-└── battle_log.txt
-```
-
----
-
 ## ⚠️ Error Handling
 
 * Invalid hero level → exception
@@ -259,28 +224,10 @@ HeroEngine/
 
 ---
 
-## 🧱 Design Principles
-
-* **SOLID principles**
-* **Open/Closed Principle** → new abilities without modifying system
-* **Single Responsibility Principle** → helpers and separation of logic
-* **Polymorphism** → no type checking with `if/switch`
-
----
-
-## 🚀 Future Improvements
-
-* Smarter AI for ability selection
-* Mana system integration
-* Status effects (poison, stun, etc.)
-* Graphical interface
-
----
-
 ## 👨‍💻 Author
 
-Student: [Your Name]
-Course: DAM/DAW
+Student: Raimon Pera Garcia
+Course: DAMv1
 Subject: Entorns, Programació i Processos
 
 ---
