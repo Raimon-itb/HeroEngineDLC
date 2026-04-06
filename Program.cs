@@ -1,8 +1,12 @@
+
+
 ﻿using HeroEngine.Abilities;
+using HeroEngine.Combat;
 using HeroEngine.Core;
-﻿using HeroEngine.Core;
+using HeroEngine.Enemies;
 using System;
 using System.Collections.Generic;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace HeroEngine
 {
@@ -10,6 +14,9 @@ namespace HeroEngine
     {
         static void Main()
         {
+
+            // Test hero creation and presentation
+
             List<Hero> heroes = new List<Hero>
             {
                 new Warrior("Aldric", 3),
@@ -30,6 +37,7 @@ namespace HeroEngine
 
             warrior.ReceiveDamage(20);
 
+            // Test abilities
 
             var warrior2 = new Warrior("Minsc", 3);
 
@@ -41,6 +49,25 @@ namespace HeroEngine
             warrior.ShowAbilities();
 
             warrior.UseAbility("Thunder Smash");
+
+            // Simulate combat
+
+            var heroes = new List<ICombatant>
+        {
+            new Warrior("Aldric", 3),
+            new Mage("Lyra", 2),
+            new Rogue("Shade", 4)
+        };
+
+            var enemies = new List<ICombatant>
+        {
+            new Minion("Bugling"),
+            new Elite("Segfault"),
+            new Boss("NullPtr")
+        };
+
+            var engine = new CombatEngine(heroes, enemies);
+            engine.StartBattle();
         }
     }
 }
