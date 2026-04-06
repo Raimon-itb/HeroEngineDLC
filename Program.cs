@@ -1,8 +1,6 @@
-<<<<<<< Updated upstream
-﻿Console.WriteLine("Hello, World!");
-=======
 ﻿using HeroEngine.Abilities;
 using HeroEngine.Core;
+﻿using HeroEngine.Core;
 using System;
 using System.Collections.Generic;
 
@@ -46,4 +44,4 @@ namespace HeroEngine
         }
     }
 }
->>>>>>> Stashed changes
+
